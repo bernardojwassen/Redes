@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalho de Informática – Protocolo MySQL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Protocolo MySQL</h1>
+    <p>Trabalho de Informática – Redes de Computadores</p>
+  </header>
+
+  <nav>
+    <button data-section="oque">O que é o protocolo</button>
+    <button data-section="historia">História e evolução</button>
+    <button data-section="implementacao">Detalhes de implementação</button>
+    <button data-section="funcionamento">Funcionamento</button>
+    <button data-section="aplicacoes">Aplicações comuns</button>
+    <button data-section="seguranca">Alternativas criptografadas</button>
+    <button data-section="vantagens">Vantagens e desvantagens</button>
+    <button data-section="relacao">Relação com outros protocolos</button>
+    <button><a href="simulacao/simulacao.html">Exemplo prático</a></button>
+  </nav>
+
+  <main>
+    <section id="oque" class="active">
+      <h2>O que é o protocolo MySQL?</h2>
+      <p>O protocolo MySQL é responsável pela comunicação cliente-servidor, permitindo que consultas SQL sejam enviadas e processadas. Ele funciona sobre TCP/IP, utilizando a porta padrão 3306, e garante que os resultados retornem de forma estruturada.</p>
+      <p>Criado em 1995 por Michael Widenius, Allan Larsson e David Axmark, surgiu da necessidade de um SGBD rápido, eficiente e de código aberto.</p>
+    </section>
+
+    <section id="historia">
+      <h2>História e evolução</h2>
+      <ul>
+        <li><b>1995:</b> criação do MySQL por Widenius, Larsson e Axmark.</li>
+        <li><b>1996–2000:</b> popularização (versão 3.23).</li>
+        <li><b>2008:</b> adquirido pela Sun Microsystems.</li>
+        <li><b>2010:</b> Oracle compra o MySQL.</li>
+        <li><b>2010–2020:</b> melhorias em rede, JSON e segurança.</li>
+        <li><b>2018:</b> MySQL 8.0 – TLS por padrão, compressão e conexões persistentes.</li>
+        <li><b>Atualidade:</b> amplamente usado em nuvem (AWS, Azure, Google Cloud) e microserviços.</li>
+      </ul>
+    </section>
+
+    <section id="implementacao">
+      <h2>Detalhes de implementação</h2>
+      <ul>
+        <li><b>Porta padrão:</b> 3306 (configurável em <code>my.cnf</code>).</li>
+        <li><b>Protocolo de transporte:</b> TCP (UDP não é utilizado).</li>
+        <li><b>Camada OSI:</b> Aplicação (camada 7).</li>
+      </ul>
+    </section>
+
+    <section id="funcionamento">
+      <h2>Funcionamento (passo a passo)</h2>
+      <ol>
+        <li><b>Handshake TCP:</b> troca inicial (SYN, SYN-ACK, ACK).</li>
+        <li><b>Handshake MySQL:</b> 
+          <ul>
+            <li>Servidor envia versão, connection ID e plugin de autenticação.</li>
+            <li>Cliente responde com flags, charset e credenciais.</li>
+            <li>Servidor confirma com <b>OK</b> ou <b>ERR</b>.</li>
+          </ul>
+        </li>
+        <li><b>Execução de comandos:</b> cliente envia queries (COM_QUERY 0x03).</li>
+        <li><b>Encerramento:</b> envio de comando <code>QUIT</code> e finalização TCP.</li>
+      </ol>
+    </section>
+
+    <section id="aplicacoes">
+      <h2>Aplicações comuns</h2>
+      <ul>
+        <li>CMS: WordPress, Drupal, Joomla.</li>
+        <li>E-commerces e lojas virtuais.</li>
+        <li>Redes sociais e mídia: YouTube, Spotify, GitHub.</li>
+        <li>Pilha LAMP (Linux, Apache, MySQL, PHP/Python).</li>
+        <li>Empresas: Tesla, NASA, Banco Central dos EUA.</li>
+      </ul>
+    </section>
+
+    <section id="seguranca">
+      <h2>Alternativas criptografadas</h2>
+      <ul>
+        <li>SSL/TLS para conexões cliente-servidor.</li>
+        <li>Replicação segura com SSL/TLS.</li>
+        <li>GTID (Global Transaction Identifiers) com criptografia.</li>
+        <li>Criptografia em repouso (TDE).</li>
+        <li>Hash seguro de senhas (SHA-256).</li>
+      </ul>
+    </section>
+
+    <section id="vantagens">
+      <h2>Vantagens e desvantagens</h2>
+      <h3>✅ Vantagens</h3>
+      <ul>
+        <li>Gratuito e open source.</li>
+        <li>Alto desempenho em leitura.</li>
+        <li>Fácil de usar.</li>
+        <li>Suporte a transações ACID (InnoDB).</li>
+        <li>Escalabilidade com replicação.</li>
+      </ul>
+      <h3>❌ Desvantagens</h3>
+      <ul>
+        <li>Menos recursos avançados que PostgreSQL.</li>
+        <li>Problemas de concorrência em muitas escritas.</li>
+        <li>Escalabilidade horizontal limitada.</li>
+        <li>Segurança menos robusta.</li>
+        <li>Gargalos em operações de escrita intensiva.</li>
+      </ul>
+    </section>
+
+    <section id="relacao">
+      <h2>Relação com outros protocolos</h2>
+      <ul>
+        <li>Transporte: TCP/IP, Unix Socket, Named Pipe, Shared Memory.</li>
+        <li>Conectores: ODBC, Java, .NET, Python, Node.js.</li>
+        <li>X Protocol (porta 33060): comunicação assíncrona via JSON/Protobuf.</li>
+        <li>Integração com FEDERATED Engine e DataController Plugin.</li>
+      </ul>
+    </section>
+
+    <section id="exemplo">
+      <h2>Exemplo prático</h2>
+      <p>Na prática, o protocolo funciona assim:</p>
+      <ol>
+        <li>Servidor envia um <b>Handshake</b> inicial.</li>
+        <li>Cliente responde com dados de login.</li>
+        <li>Servidor envia <b>OK</b> ou <b>ERR</b>.</li>
+        <li>Cliente envia um comando SQL (ex.: <code>SELECT</code>).</li>
+        <li>Servidor retorna os resultados (ou erro de sintaxe).</li>
+      </ol>
+      <p>Esse fluxo pode ser visualizado em simuladores didáticos ou monitorado via ferramentas como Wireshark.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Trabalho de Informática – IFC – 2º Ano</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulação Visual – Protocolo de Rede MySQL</title>
+  <link rel="stylesheet" href="simulacao.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">Simulação Visual do Protocolo de Rede MySQL</div>
+        <div class="notice">Fluxo simplificado dos pacotes: Handshake → Login → OK/ERR → COM_QUERY → Result Set.</div>
+      </div>
+      <div class="legend">
+        <span class="pill">Cabeçalho: <b>4 bytes</b> (3 = <i>payload length</i>, 1 = <i>sequence id</i>)</span>
+        <span class="pill">Valores em <b>hex</b> (ilustrativos)</span>
+      </div>
+    </div>
+
+    <div class="card controls">
+      <div class="col" style="flex:1 1 280px; min-width:260px">
+        <label for="scenario">Cenário</label>
+        <select id="scenario">
+          <option value="ok">Login OK + SELECT simples</option>
+          <option value="badpass">Login com senha incorreta (ERR)</option>
+          <option value="syntax">Query com erro de sintaxe (ERR)</option>
+        </select>
+      </div>
+      <div class="col" style="flex:2 1 420px; min-width:260px">
+        <label for="query">Query (para COM_QUERY)</label>
+        <input id="query" type="text" value="SELECT id, name FROM users LIMIT 2;" />
+        <small class="notice">Dica: troque a query e rode o fluxo no botão <span class="kbd">▶ Reproduzir</span>.</small>
+      </div>
+      <div class="col" style="flex:0 0 auto; min-width:240px">
+        <label>&nbsp;</label>
+        <div class="stepper">
+          <button id="play" class="btn-acc">▶ Reproduzir</button>
+          <button id="prev">⟨ Anterior</button>
+          <button id="next" class="btn-ok">Próximo ⟩</button>
+          <button id="reset" class="btn-err">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="endpoint">
+        <h3>Cliente <small>({ envia: Login, COM_QUERY })</small></h3>
+        <div class="tag"><i class="cli"></i> Origem: 127.0.0.1:53000</div>
+      </div>
+      <div class="pipe">
+        <div class="lane" id="lane"></div>
+      </div>
+      <div class="endpoint">
+        <h3>Servidor MySQL <small>({ envia: Handshake, OK/ERR, Result Set })</small></h3>
+        <div class="tag"><i class="srv"></i> Destino: 127.0.0.1:3306</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-bottom:8px">Estrutura de Pacote</h3>
+      <div style="display:grid; grid-template-columns: 180px 1fr; gap:12px">
+        <div>
+          <div class="tag"><i class="srv"></i> Servidor → Cliente</div>
+          <div class="tag"><i class="cli"></i> Cliente → Servidor</div>
+          <div class="tag"><i class="ok"></i> OK</div>
+          <div class="tag"><i class="err"></i> ERR</div>
+        </div>
+        <div class="hex" id="hexview">Selecione um passo para ver os bytes do pacote aqui.</div>
+      </div>
+    </div>
+
+    <div class="foot">Material educacional e simplificado para fins didáticos. Nem todos os campos/valores do protocolo binário oficial estão presentes.</div>
+  </div>
+
+  <script src="simulacao.js"></script>
+</body>
+</html>
